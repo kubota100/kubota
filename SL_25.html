@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="utf-8">
+ <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+ <title>SL_25</title>
+ <link rel="stylesheet" href="mystyle.css">
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" crossorigin="anonymous">
+ <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js" crossorigin="anonymous"></script>
+ <script defer src="https://cdn.jsdelivr.net/npm/katex/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+ <script>
+    window.onload = function() {
+    renderMathInElement(document.body, {delimiters: [
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false}
+    ]});
+    };
+</script>    
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        //document.getElementById("q1_id").textContent = `\\[ \\bar{x} = ${mean_x}, \\quad \\bar{y} = ${mean_y}, \\quad s_x^2 = ${variance_x}, \\quad s_y^2 = ${variance_y}, \\quad s_{xy} = ${covariance_xy} \\]`;
+        //document.getElementById("q2_id").textContent = `$x = ${x}$`;
+        /*
+        document.getElementById("a1_id").textContent = `$${mean_z}$`;
+        document.getElementById("a2_id").textContent = `$${mean_w}$`;
+        document.getElementById("a3_id").textContent = `$${variance_z}$`;
+        document.getElementById("a4_id").textContent = `$${variance_w}$`;
+        document.getElementById("a5_id").textContent = `$${covariance_zw}$`;
+        document.getElementById("a6_id").textContent = `$${Math.round(correlation_zw*100)/100}$`;
+        */
+    })
+
+    function show_answer(e){
+        let identifier = e.id;
+        document.getElementById("a"+identifier).style.color = "red";
+    }
+</script>
+</head>
+
+<body class="container">
+    <h1>1次合同方程式への応用</h1>
+    <p style="text-align: center;">このページは再読み込みしても新しい問題を生成しない。</p>
+    <div class="box">
+        【例題】$p$ を$5$ 以上の素数とする。
+        $x$ に関する合同方程式
+        \[ (p+2)x \equiv 6 \pmod{2p} \]
+        を解け。<br>
+        <span style="color: red;">【解法】</span>
+        与えられた合同方程式より、$(p+2)x - 6$ は $2p$ の倍数である。
+        $2$ と $p$ は互いに素なので、$2p$ の倍数は、$2$ の倍数かつ $p$ の倍数と言い換えることができる。
+        したがって、与えられた合同方程式は、次に示す $\bmod \, 2$ と $\bmod \, p$ の連立合同方程式
+        \[ \begin{cases} (p+2)x \equiv 6 \pmod{2} \\ (p+2)x \equiv 6 \pmod{p} \end{cases} \]
+        と考えることができる。整理すると
+        \[ \begin{cases} x \equiv 0 \pmod{2}  \qquad \text{$\cdots$(＊)} \\ x \equiv 3 \pmod{p} \end{cases} \]
+        となる。$x \equiv 3 \pmod{p}$ より $x = pk + 3 \, (k \in \mathbb{Z})$ とかけるので、これを$\text{(＊)}$に代入すると
+        \[ pk + 3 \equiv 0 \pmod{2} \]
+        であるが、$p$ は奇数なので
+        \[ k \equiv 1 \pmod{2} \]
+        となる。よって、$k = 2 \ell + 1 \, (\ell \in \mathbb{Z})$ となり、これを $x = pk + 3$ に代入すると
+        \[ x = p(2 \ell + 1) + 3 = 2p \ell + p+3 \]
+        となり、合同方程式の解 $x \equiv p+3 \pmod{2p}$ が得られる。
+    </div>
+
+
+    <p>
+        <b>【問題】</b> $p$ を$5$ 以上の素数とする。$x$ に関する次の合同方程式
+        \[ (p+4)x \equiv p+8 \pmod{2p} \]
+        を解け。　　<button id="4_id" onclick="show_answer(this)">答え</button>
+    </p>
+    <p style="color:transparent; margin-left: 30px;" id="a4_id">
+        上の例題と同様に考える。
+        $2p$ の倍数は、$2$ の倍数かつ $p$ の倍数なので、与えられた合同方程式は
+        \[ \begin{cases} (p+4)x \equiv p+8 \pmod{2} \\ (p+4)x \equiv p+8 \pmod{p} \end{cases} \]
+        と書き換えられる。整理すると
+        \[ \begin{cases} x \equiv 1 \pmod{2}  \qquad \text{$\cdots$(＊)} \\ x \equiv 2 \pmod{p} \end{cases} \]
+        となる。
+        $x \equiv 2 \pmod{p}$ より $x = pk + 2 \, (k \in \mathbb{Z})$ とかけるので、これを$\text{(＊)}$に代入すると
+        \[ pk + 2 \equiv 1 \pmod{2} \]
+        であるが、$p$ は奇数なので
+        \[ k \equiv 1 \pmod{2} \]
+        となる。よって、$k = 2 \ell + 1 \, (\ell \in \mathbb{Z})$ となり、これを $x = pk + 2$ に代入すると
+        \[ x = p(2 \ell + 1) + 2 = 2p \ell + p+2 \]
+        となり、合同方程式の解 $x \equiv p+2 \pmod{2p}$ が得られる。
+    </p>
+    <br>　<br>
+</body>
+</html>
